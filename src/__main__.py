@@ -2,8 +2,11 @@ import argparse
 from pathlib import Path
 import sys
 
-from .parser import ConfigError, parse
-from .xml_output import to_xml
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.parser import ConfigError, parse
+from src.xml_output import to_xml
 
 ERROR_STATUS = 2
 
