@@ -1,0 +1,19 @@
+start: (declaration | value)*
+
+declaration: _CONST NAME "=" value ";"
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | reference
+array: "[" value* "]"
+reference: "@{" NAME "}"
+
+_CONST: /const(?![A-Za-z0-9_])/
+NAME: /[a-zA-Z]+/
+NUMBER: /[1-9][0-9]*/
+STRING: /"[^"\r\n]*"/
+COMMENT: /\|#(?s:.*?)#\|/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
