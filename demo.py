@@ -40,7 +40,6 @@ def show_memory(name, bounds, title):
 
 
 def demo_stage(stage):
-    print(f'\n=== Этап {stage} ===', flush=True)
     if stage <= LAST_ASSEMBLER_STAGE:
         return assemble('spec', '--stage', str(stage), '--test')
     for scenario in SCENARIOS[stage]:
