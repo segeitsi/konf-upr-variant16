@@ -17,7 +17,8 @@ def parse_source(path):
                     continue
                 instructions.append(parse_instruction(fields, reader.line_num))
         except csv.Error as error:
-            raise ValueError(f'строка {reader.line_num}: неверный CSV') from error
+            message = f'строка {reader.line_num}: неверный CSV'
+            raise ValueError(message) from error
     return instructions
 
 
