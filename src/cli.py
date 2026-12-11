@@ -16,8 +16,11 @@ def build_parser():
     assembler.add_argument('source', type=Path, help='исходная программа CSV')
     assembler.add_argument('output', type=Path, help='выходной бинарный файл')
     assembler.add_argument('--test', action='store_true', help='тестовый вывод')
-    assembler.add_argument('--stage', type=int, choices=[FIELDS_STAGE, BINARY_STAGE],
-                           default=BINARY_STAGE, help='этап ассемблера')
+    assembler.add_argument(
+        '--stage', type=int,
+        choices=[FIELDS_STAGE, BINARY_STAGE], default=BINARY_STAGE,
+        help='этап ассемблера',
+    )
     return parser
 
 
