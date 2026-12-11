@@ -17,13 +17,17 @@ def build_parser():
     assembler.add_argument('source', type=Path, help='исходная программа CSV')
     assembler.add_argument('output', type=Path, help='выходной бинарный файл')
     assembler.add_argument('--test', action='store_true', help='тестовый вывод')
-    assembler.add_argument('--stage', type=int, choices=[FIELDS_STAGE, BINARY_STAGE],
-                           default=BINARY_STAGE, help='этап ассемблера')
+    assembler.add_argument(
+        '--stage', type=int, choices=[FIELDS_STAGE, BINARY_STAGE],
+        default=BINARY_STAGE, help='этап ассемблера',
+    )
     interpreter = commands.add_parser('run', help='выполнить бинарный файл')
     interpreter.add_argument('binary', type=Path, help='бинарная программа')
     interpreter.add_argument('dump', type=Path, help='выходной дамп CSV')
-    interpreter.add_argument('--range', required=True, dest='addresses',
-                             type=address_range, help='НАЧАЛО:КОНЕЦ включительно')
+    interpreter.add_argument(
+        '--range', required=True, dest='addresses',
+        type=address_range, help='НАЧАЛО:КОНЕЦ включительно',
+    )
     return parser
 
 
