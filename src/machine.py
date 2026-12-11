@@ -1,9 +1,11 @@
 import csv
+from math import sqrt
 
 from .binary import decode
 from .isa import INSTRUCTION_BYTES, MEMORY_SIZE, OpCode
 
 STORE_ITEMS = 2
+SQRT_MINIMUM = 0
 
 
 class Machine:
@@ -36,8 +38,8 @@ class Machine:
             self.stack.append(self.memory[instruction.operand])
         elif opcode == OpCode.STORE:
             self.store()
-        else:
-            raise ValueError(f'операция {opcode.name} пока не реализована')
+        elif opcode == OpCode.SQRT:
+            self.square_root()
 
     def store(self):
         if len(self.stack) < STORE_ITEMS:
@@ -45,6 +47,15 @@ class Machine:
         value = self.stack.pop()
         address = checked_address(self.stack.pop())
         self.memory[address] = value
+
+    def square_root(self):
+        if not self.stack:
+            raise ValueError('в стек нужен адрес для SQRT')
+        address = checked_address(self.stack.pop())
+        value = self.memory[address]
+        if value < SQRT_MINIMUM:
+            raise ValueError(f'SQRT из отрицательного значения: {value}')
+        self.stack.append(sqrt(value))
 
     def dump(self, path, start, end):
         checked_address(start)
