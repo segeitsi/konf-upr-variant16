@@ -27,6 +27,7 @@ def decode(word):
 
     operand = word >> OPCODE_BITS
     bits = OPERAND_BITS.get(opcode, 0)
-    if operand >= (1 << bits):
+    limit = 1 << bits
+    if operand >= limit:
         raise ValueError(f'ненулевые биты вне полей команды {opcode.name}')
     return Instruction(opcode, operand if bits else None)

@@ -18,7 +18,8 @@ class Machine:
         self.size = count
         self.stack = []
         self.memory = [0] * MEMORY_SIZE
-        for address, offset in enumerate(range(0, len(binary), INSTRUCTION_BYTES)):
+        offsets = range(0, len(binary), INSTRUCTION_BYTES)
+        for address, offset in enumerate(offsets):
             command = binary[offset:offset + INSTRUCTION_BYTES]
             self.memory[address] = int.from_bytes(command, byteorder='little')
 
